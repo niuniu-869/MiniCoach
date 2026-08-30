@@ -98,7 +98,23 @@ python3 eval/bench.py bench/bench_gold.json results/my_base.jsonl results/my_v19
 
 温度为 0，同样的输入应当逐字复现 `results/` 里的输出。
 
-## 导出昇腾交付形态
+## 跑在昇腾上
+
+**底座一个字节都不用改。** 适配层导成一个 15 MB 的 GGUF 外挂文件，
+官方那份 16 GB 的 `MiniCPM-o-4_5-F16.gguf` 原样只读加载：
+
+```bash
+llama-mtmd-cli -m MiniCPM-o-4_5-F16.gguf \
+  --mmproj MiniCPM-o-4_5-vision-F16.gguf -ngl 99 --temp 0 -fa off \
+  --lora minicoach-lora-F16.gguf     # ← 有没有这一行，就是底座和 MiniCoach 的全部差别
+```
+
+208 道题已经在 **Ascend 910B3 单卡 + CANN 9.1.0 + llama.cpp-omni** 上跑完，
+两种数值格式各一遍（赛事推荐的 FP16 包，以及与 GPU 侧同精度的 BF16）。
+转换脚本、批量跑题的驱动、环境与 prompt 证据、逐题输出全部在
+[`ascend/`](ascend/) 与 [`results/`](results/) 里。
+
+### 另一条路：PyTorch 侧的权重增量
 
 `eval/export_pt.py` 把 LoRA 合并进底座的 q/v 权重，**只导出被改动的那 144 个张量**：
 
@@ -106,7 +122,7 @@ python3 eval/bench.py bench/bench_gold.json results/my_base.jsonl results/my_v19
 python3 eval/export_pt.py --base "$MODEL_PATH" --adapter weights/ --out minicoach.pt
 ```
 
-产物 1.4 GB（全量权重是 18.7 GB）。昇腾侧的 `MiniCPM-o-Demo` 在 `modeling_minicpmo.py` 里
+产物 1.4 GB（全量权重是 18.7 GB）。`MiniCPM-o-Demo` 在 `modeling_minicpmo.py` 里
 留了钩子，`config.json` 填一行 `model.pt_path` 即可加载：
 
 ```python
@@ -117,7 +133,6 @@ if pt_path is not None:
 
 `strict=False` + 只覆盖 q/v，天然碰不到 `tts.*` / `apm.*` / `vpm.*`，
 所以全量 merge 那条路上「合并后丢塔」的风险在这里不存在。
-改这一行就能在底座与 MiniCoach 之间来回切，做 A/B 不用重下权重。
 
 ## 训练配置
 
@@ -142,7 +157,8 @@ if pt_path is not None:
 weights/     LoRA 适配层（30 MB safetensors）、适配器配置、训练配置
 bench/       208 题题面（两份人设卡）、判分真值、模型真正吃的 1fps 片段
 eval/        判分脚本、哈希锁定的执行器、留出集判分、昇腾导出
-results/     底座与 MiniCoach 的逐题输出原文
+results/     底座与 MiniCoach 的逐题输出原文（A800 侧 + 昇腾侧两种精度）
+ascend/      910B3 实测：LoRA→GGUF、BF16 抽取、模板对齐、批量驱动、环境与 prompt 证据
 ```
 
 ## 边界

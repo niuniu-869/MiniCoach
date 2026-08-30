@@ -1,0 +1,24 @@
+0.00.400.200 I common_init_result: fitting params to device memory ...
+0.00.400.206 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.01.102.244 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.07.052.453 W llama_context: n_ctx_seq (16384) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+0.07.308.694 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.08.114.274 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+0.08.132.972 W load_tensors: ffn up/down are swapped
+0.08.598.159 I main: loading model: /workspace/shared_assets/models/OpenBMB/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-F16.gguf
+0.08.598.176 W WARN: This is an experimental CLI for testing multimodal capability.
+0.08.598.178 W       For normal use cases, please use the standard llama-cli

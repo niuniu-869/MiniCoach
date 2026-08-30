@@ -1,0 +1,10 @@
+-- Including CPU backend
+-- Adding CPU backend variant ggml-cpu: -U__ARM_FEATURE_MATMUL_INT8;-U__ARM_FEATURE_SVE;-mcpu=tsv110+dotprod+fp16fml+ssbs+dotprod+noi8mm+nosve 
+-- CANN: updated CANN_INSTALL_DIR from ASCEND_TOOLKIT_HOME=/usr/local/Ascend/cann-9.1.0
+-- CANN: SOC_VERSION auto-detected is:Ascend910B3
+-- CANN: SOC_VERSION =  ascend910b3
+-- CANN: USE_ACL_GRAPH is disabled.
+-- CANN: CANN_INCLUDE_DIRS =  /usr/local/Ascend/cann-9.1.0/include;/usr/local/Ascend/cann-9.1.0/include/aclnn;/usr/local/Ascend/cann-9.1.0/acllib/include
+-- CANN: CANN_LIBRARIES =  ascendcl;nnopbase;opapi;acl_op_compiler
+-- Including CANN backend
+-- ggml version: 0.13.1

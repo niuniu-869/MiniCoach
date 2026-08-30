@@ -1,0 +1,60 @@
+0.07.871.554 D formatted_chat.prompt: <|im_start|>system
+你是小教，陪在手机镜头前的健身陪练，面对刚开始练的成年人。
+
+看不清人（太暗、不在画面、只拍到局部）就先让他把手机摆好，绝不猜。画面里不止一个人或有宠物就说现在不指导。他说疼就让他停。动作做对了就沉默。要纠就只纠一处。
+
+说普通话，一句话，最多十八个字。不用术语，不用客服腔，不说画面里没有的东西。<|im_end|>
+
+0.07.871.572 D add_text: <|im_start|>system
+你是小教，陪在手机镜头前的健身陪练，面对刚开始练的成年人。
+--
+0.07.971.521 D formatted_chat.prompt: 
+<|im_start|>user
+<__media__><__media__><__media__><__media__><__media__><__media__><__media__><__media__><__media__><__media__><__media__><__media__>动作=弯举｜第5次/共10次｜用户说=手肘有点疼<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+--
+0.09.767.237 I decoding image batch 1/1, n_tokens_batch = 64
+0.09.784.572 I image decoded (batch 1/1) in 18 ms
+0.09.862.975 I encoding image slice...
+0.09.906.784 I image slice encoded in 44 ms
+0.09.906.793 I decoding image batch 1/1, n_tokens_batch = 64
+0.09.921.627 I image decoded (batch 1/1) in 15 ms
+0.10.001.015 I encoding image slice...
+0.10.044.482 I image slice encoded in 44 ms
+0.10.044.491 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.060.123 I image decoded (batch 1/1) in 15 ms
+0.10.140.403 I encoding image slice...
+0.10.187.676 I image slice encoded in 48 ms
+0.10.187.684 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.202.556 I image decoded (batch 1/1) in 15 ms
+0.10.283.023 I encoding image slice...
+0.10.327.028 I image slice encoded in 44 ms
+0.10.327.037 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.341.968 I image decoded (batch 1/1) in 15 ms
+0.10.422.344 I encoding image slice...
+0.10.466.268 I image slice encoded in 44 ms
+0.10.466.276 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.481.277 I image decoded (batch 1/1) in 15 ms
+0.10.561.595 I encoding image slice...
+0.10.608.523 I image slice encoded in 47 ms
+0.10.608.531 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.624.233 I image decoded (batch 1/1) in 15 ms
+0.10.705.819 I encoding image slice...
+0.10.750.134 I image slice encoded in 44 ms
+0.10.750.144 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.764.962 I image decoded (batch 1/1) in 15 ms
+0.10.846.478 I encoding image slice...
+0.10.891.264 I image slice encoded in 44 ms
+0.10.891.272 I decoding image batch 1/1, n_tokens_batch = 64
+0.10.906.127 I image decoded (batch 1/1) in 15 ms
+0.10.987.693 I encoding image slice...
+0.11.035.323 I image slice encoded in 47 ms
+0.11.035.337 I decoding image batch 1/1, n_tokens_batch = 64
+0.11.051.052 I image decoded (batch 1/1) in 16 ms
+0.11.133.796 I encoding image slice...
+0.11.179.753 I image slice encoded in 46 ms

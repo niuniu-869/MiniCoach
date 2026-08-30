@@ -1,0 +1,200 @@
+0.00.568.362 D common_chat_templates_apply_jinja: using differential autoparser
+0.00.568.371 D [1m[38;5;126m=== Starting differential analysis ===
+[0m0.00.568.371 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m0.00.571.158 D Template application failed: 
+------------
+While executing CallExpression at line 41, column 134 in source:
+...\n') + '\n</think>\n\n' + content.lstrip('\n') }}↵            {%- else %}↵      ...
+                                           ^
+Error: Callee is not a function: got Undefined (hint: 'lstrip')
+0.00.571.224 D [1m[38;5;214mcompare_reasoning_scope: Template application failed
+[0m0.00.571.233 D [1m[38;5;214mPhase 2: Content analysis
+[0m0.00.573.611 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m0.00.577.335 D 
+--- Reasoning & Content Structure ---
+0.00.577.340 D user_msg_start: <|im_start|>user
+0.00.577.341 D assistant_msg_start: <|im_start|>assistant
+0.00.577.342 D reasoning_mode: TAG_BASED
+0.00.577.344 D reasoning_start: '<think>
+'
+0.00.577.345 D reasoning_end: '
+</think>
+
+'
+0.00.577.346 D content_mode: PLAIN
+0.00.577.347 D content_start: ''
+0.00.577.347 D content_end: ''
+0.00.577.348 D 
+--- Tool Call Structure ---
+0.00.577.349 D tool_mode: JSON_NATIVE
+0.00.577.349 D supports_tools: true
+0.00.577.350 D supports_parallel_calls: true
+0.00.577.350 D tool_section_start: ''
+0.00.577.350 D tool_section_end: ''
+0.00.577.352 D per_call_start: '<tool_call>
+'
+0.00.577.352 D per_call_end: '</tool_call>'
+0.00.577.352 D func_name_prefix: ''
+0.00.577.353 D func_name_suffix: ''
+0.00.577.353 D func_close: ''
+0.00.577.353 D call_id_prefix: ''
+0.00.577.354 D call_id_suffix: ''
+0.00.577.355 D call_id_pos: 'NONE'
+0.00.577.355 D args_start: ''
+0.00.577.356 D args_end: ''
+0.00.577.356 D arg_name_prefix: ''
+0.00.577.358 D arg_name_suffix: ''
+0.00.577.358 D arg_value_prefix: ''
+0.00.577.359 D arg_value_suffix: ''
+0.00.577.359 D name_field: 'name'
+0.00.577.359 D args_field: 'arguments'
+0.00.577.360 D id_field: ''
+0.00.577.360 D gen_id_field: ''
+0.00.577.361 D parameter_order: 'name, arguments'
+0.00.577.361 D [1m[38;5;126m=== Differential analysis complete ===
+[0m0.00.578.241 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Space, Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+<think>
+
+</think>
+
+
+0.00.583.404 I common_init_result: fitting params to device memory ...
+0.00.583.409 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.583.414 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.658.813 I llama_model_loader: loaded meta data with 27 key-value pairs and 399 tensors from /workspace/shared_assets/models/OpenBMB/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-F16.gguf (version GGUF V3 (latest))
+0.00.658.848 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.658.862 I llama_model_loader: - kv   0:                       general.architecture str              = qwen3
+0.00.658.864 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.658.865 I llama_model_loader: - kv   2:                               general.name str              = Llm
+0.00.658.866 I llama_model_loader: - kv   3:                         general.size_label str              = 8.2B
+0.00.658.871 I llama_model_loader: - kv   4:                          qwen3.block_count u32              = 36
+0.00.658.873 I llama_model_loader: - kv   5:                       qwen3.context_length u32              = 40960
+0.00.658.874 I llama_model_loader: - kv   6:                     qwen3.embedding_length u32              = 4096
+0.00.658.876 I llama_model_loader: - kv   7:                  qwen3.feed_forward_length u32              = 12288
+0.00.658.877 I llama_model_loader: - kv   8:                 qwen3.attention.head_count u32              = 32
+0.00.658.878 I llama_model_loader: - kv   9:              qwen3.attention.head_count_kv u32              = 8
+0.00.658.890 I llama_model_loader: - kv  10:                       qwen3.rope.freq_base f32              = 1000000.000000
+0.00.658.893 I llama_model_loader: - kv  11:     qwen3.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.658.894 I llama_model_loader: - kv  12:                 qwen3.attention.key_length u32              = 128
+0.00.658.895 I llama_model_loader: - kv  13:               qwen3.attention.value_length u32              = 128
+0.00.658.897 I llama_model_loader: - kv  14:                          general.file_type u32              = 1
+0.00.658.898 I llama_model_loader: - kv  15:               general.quantization_version u32              = 2
+0.00.658.899 I llama_model_loader: - kv  16:                       tokenizer.ggml.model str              = gpt2
+0.00.658.901 I llama_model_loader: - kv  17:                         tokenizer.ggml.pre str              = qwen2
+0.00.687.326 I llama_model_loader: - kv  18:                      tokenizer.ggml.tokens arr[str,151748]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.694.248 I llama_model_loader: - kv  19:                  tokenizer.ggml.token_type arr[i32,151748]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.723.696 I llama_model_loader: - kv  20:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.723.706 I llama_model_loader: - kv  21:                tokenizer.ggml.bos_token_id u32              = 151644
+0.00.723.709 I llama_model_loader: - kv  22:                tokenizer.ggml.eos_token_id u32              = 151645
+0.00.723.711 I llama_model_loader: - kv  23:            tokenizer.ggml.unknown_token_id u32              = 128244
+0.00.723.712 I llama_model_loader: - kv  24:            tokenizer.ggml.padding_token_id u32              = 151643
+0.00.723.714 I llama_model_loader: - kv  25:               tokenizer.ggml.add_bos_token bool             = false
+0.00.723.719 I llama_model_loader: - kv  26:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+0.00.723.722 I llama_model_loader: - type  f32:  145 tensors
+0.00.723.723 I llama_model_loader: - type  f16:  254 tensors
+0.00.723.726 I print_info: file format = GGUF V3 (latest)
+0.00.723.728 I print_info: file type   = F16
+0.00.723.732 I print_info: file size   = 15.25 GiB (16.00 BPW) 
+0.00.724.703 I llama_prepare_model_devices: using device CANN0 (Ascend910B3) (unknown id) - 62034 MiB free
+0.00.842.895 D init_tokenizer: initializing tokenizer for type 2
+0.00.880.020 I load: 0 unused tokens
+0.00.880.035 D load: control token: 151746 '<|timbre_30|>' is not marked as EOG
+0.00.880.036 D load: control token: 151733 '<|timbre_17|>' is not marked as EOG
+0.00.880.037 D load: control token: 151731 '<|timbre_15|>' is not marked as EOG
+0.00.880.038 D load: control token: 151728 '<|timbre_12|>' is not marked as EOG
+0.00.880.039 D load: control token: 151725 '<|timbre_9|>' is not marked as EOG
+0.00.880.040 D load: control token: 151722 '<|tts_pad|>' is not marked as EOG
+0.00.880.041 D load: control token: 151718 '<|chunk_eos|>' is not marked as EOG
+0.00.880.042 D load: control token: 151717 '<|turn_eos|>' is not marked as EOG
+0.00.880.042 D load: control token: 151716 '<|turn_bos|>' is not marked as EOG
+0.00.880.043 D load: control token: 151715 '<|pitch_end|>' is not marked as EOG
+0.00.880.044 D load: control token: 151711 '<|emotion_end|>' is not marked as EOG
+0.00.880.045 D load: control token: 151709 '<|vad_end|>' is not marked as EOG
+0.00.880.047 D load: control token: 151707 '<|interrupt|>' is not marked as EOG
+0.00.880.048 D load: control token: 151706 '<|speak|>' is not marked as EOG
+0.00.880.048 D load: control token: 151705 '<|listen|>' is not marked as EOG
+0.00.880.049 D load: control token: 151702 '<|spk_eos|>' is not marked as EOG
+0.00.880.050 D load: control token: 151701 '<|spk|>' is not marked as EOG
+0.00.880.051 D load: control token: 151698 '<|audio|>' is not marked as EOG
+0.00.880.052 D load: control token: 151697 '<|audio_start|>' is not marked as EOG
+0.00.880.053 D load: control token: 151695 '<image_save_to>' is not marked as EOG
+0.00.880.054 D load: control token: 151690 '</line>' is not marked as EOG
+0.00.880.055 D load: control token: 151688 '</focus>' is not marked as EOG
+0.00.880.056 D load: control token: 151687 '<focus>' is not marked as EOG
+0.00.880.057 D load: control token: 151682 '</image_id>' is not marked as EOG
+0.00.880.058 D load: control token: 151681 '<image_id>' is not marked as EOG
+0.00.880.059 D load: control token: 151680 '</slice>' is not marked as EOG
+0.00.880.060 D load: control token: 151677 '<point>' is not marked as EOG
+0.00.880.061 D load: control token: 151674 '</box>' is not marked as EOG
+0.00.880.062 D load: control token: 151672 '</ref>' is not marked as EOG
+0.00.880.063 D load: control token: 151671 '<ref>' is not marked as EOG
+0.00.880.064 D load: control token: 151670 '</image>' is not marked as EOG
+0.00.880.066 D load: control token: 151660 '<|fim_middle|>' is not marked as EOG
+0.00.880.067 D load: control token: 151659 '<|fim_prefix|>' is not marked as EOG
+0.00.880.068 D load: control token: 151653 '<|vision_end|>' is not marked as EOG
+0.00.880.071 D load: control token: 151648 '<|box_start|>' is not marked as EOG
+0.00.880.072 D load: control token: 151646 '<|object_ref_start|>' is not marked as EOG
+0.00.880.157 D load: control token: 151692 '</perception>' is not marked as EOG
+0.00.880.445 D load: control token: 151649 '<|box_end|>' is not marked as EOG
+0.00.880.562 D load: control token: 151683 '<unit>' is not marked as EOG
+0.00.880.921 D load: control token: 151710 '<|emotion_start|>' is not marked as EOG
+0.00.881.087 D load: control token: 151736 '<|timbre_20|>' is not marked as EOG
+0.00.881.126 D load: control token: 151740 '<|timbre_24|>' is not marked as EOG
+0.00.882.929 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.883.293 D load: control token: 151679 '<slice>' is not marked as EOG
+0.00.883.912 D load: control token: 151724 '<|timbre_8|>' is not marked as EOG
+0.00.884.695 D load: control token: 151655 '<|image_pad|>' is not marked as EOG
+0.00.885.183 D load: control token: 151651 '<|quad_end|>' is not marked as EOG
+0.00.885.676 D load: control token: 151747 '<|timbre_31|>' is not marked as EOG
+0.00.886.350 D load: control token: 151738 '<|timbre_22|>' is not marked as EOG
+0.00.888.837 D load: control token: 151729 '<|timbre_13|>' is not marked as EOG
+0.00.889.380 D load: control token: 151744 '<|timbre_28|>' is not marked as EOG
+0.00.890.123 D load: control token: 151684 '</unit>' is not marked as EOG
+0.00.890.934 D load: control token: 151647 '<|object_ref_end|>' is not marked as EOG
+0.00.891.232 D load: control token: 151685 '<answer>' is not marked as EOG
+0.00.891.458 D load: control token: 151699 '<|audio_end|>' is not marked as EOG
+0.00.893.443 D load: control token: 128244 '<unk>' is not marked as EOG
+0.00.893.739 D load: control token: 151713 '<|speed_end|>' is not marked as EOG
+0.00.894.550 D load: control token: 151734 '<|timbre_18|>' is not marked as EOG
+0.00.895.559 D load: control token: 151726 '<|timbre_10|>' is not marked as EOG
+0.00.895.775 D load: control token: 151745 '<|timbre_29|>' is not marked as EOG
+0.00.896.323 D load: control token: 151703 '<|tts_bos|>' is not marked as EOG
+0.00.896.340 D load: control token: 151694 '</source_image>' is not marked as EOG
+0.00.896.985 D load: control token: 151693 '<source_image>' is not marked as EOG
+0.00.897.680 D load: control token: 151652 '<|vision_start|>' is not marked as EOG
+0.00.897.750 D load: control token: 151723 '<|timbre_7|>' is not marked as EOG
+0.00.898.645 D load: control token: 151712 '<|speed_start|>' is not marked as EOG
+0.00.899.683 D load: control token: 151678 '</point>' is not marked as EOG
+0.00.901.189 D load: control token: 151669 '<image>' is not marked as EOG
+0.00.901.892 D load: control token: 151714 '<|pitch_start|>' is not marked as EOG
+0.00.903.529 D load: control token: 151675 '<quad>' is not marked as EOG
+0.00.904.041 D load: control token: 151739 '<|timbre_23|>' is not marked as EOG
+0.00.904.648 D load: control token: 151719 '<|chunk_bos|>' is not marked as EOG
+0.00.905.334 D load: control token: 151654 '<|vision_pad|>' is not marked as EOG
+0.00.905.580 D load: control token: 151689 '<line>' is not marked as EOG
+0.00.905.609 D load: control token: 151743 '<|timbre_27|>' is not marked as EOG
+0.00.905.705 D load: control token: 151730 '<|timbre_14|>' is not marked as EOG
+0.00.905.921 D load: control token: 151704 '<|tts_eos|>' is not marked as EOG
+0.00.906.360 D load: control token: 151732 '<|timbre_16|>' is not marked as EOG
+0.00.908.179 D load: control token: 151708 '<|vad_start|>' is not marked as EOG
+0.00.908.509 D load: control token: 151737 '<|timbre_21|>' is not marked as EOG
+0.00.909.126 D load: control token: 151720 '<|chunk_tts_bos|>' is not marked as EOG
+0.00.909.163 D load: control token: 151742 '<|timbre_26|>' is not marked as EOG
+0.00.909.372 D load: control token: 151691 '<perception>' is not marked as EOG
+0.00.909.754 D load: control token: 151696 '</image_save_to>' is not marked as EOG
+0.00.911.949 D load: control token: 151727 '<|timbre_11|>' is not marked as EOG
+0.00.912.010 D load: control token: 151656 '<|video_pad|>' is not marked as EOG
+0.00.912.289 D load: control token: 151735 '<|timbre_19|>' is not marked as EOG
+0.00.912.506 D load: control token: 151673 '<box>' is not marked as EOG
+0.00.913.053 D load: control token: 151644 '<|im_start|>' is not marked as EOG
+0.00.913.232 D load: control token: 151700 '<|spk_bos|>' is not marked as EOG
+0.00.915.160 D load: control token: 151661 '<|fim_suffix|>' is not marked as EOG
+0.00.915.795 D load: control token: 151686 '</answer>' is not marked as EOG
+0.00.916.932 D load: control token: 151650 '<|quad_start|>' is not marked as EOG
+0.00.918.969 D load: control token: 151676 '</quad>' is not marked as EOG
+0.00.919.027 D load: control token: 151721 '<|chunk_tts_eos|>' is not marked as EOG
+0.00.919.129 D load: control token: 151741 '<|timbre_25|>' is not marked as EOG

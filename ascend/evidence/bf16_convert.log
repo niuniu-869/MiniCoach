@@ -1,0 +1,20 @@
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+    {%- if use_tts_template is defined and use_tts_template is true %}
+        {{- '<|tts_bos|>' }}
+    {%- endif %}
+{%- endif %}
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:/workspace/minicoach/MiniCPM-o-4_5-LLM-BF16.gguf: n_tensors = 399, total_size = 16.4G
+INFO:hf-to-gguf:Model successfully exported to /workspace/minicoach/MiniCPM-o-4_5-LLM-BF16.gguf
+-rw-r--r--. 1 root root 16G Aug 30 13:24 /workspace/minicoach/MiniCPM-o-4_5-LLM-BF16.gguf
+BF16_DONE
